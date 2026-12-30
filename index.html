@@ -1,0 +1,1225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Qasim Gold Intelligence — XAUUSD Market Information &amp; Analysis</title>
+<meta name="description" content="A personal gold intelligence center for Qasim: live XAUUSD price, gold and USD news, economic calendar, market context and transparent rule-based bias analysis. Information only, not financial advice.">
+<meta name="theme-color" content="#0b0e14">
+<link rel="icon" href="icons/favicon.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{
+  --bg:#0b0e14; --bg2:#10141f; --card:#141926; --card2:#182032; --line:#232c42;
+  --text:#eef1f8; --muted:#9aa6bf; --faint:#6b7690;
+  --gold:#e3b93e; --gold2:#f5d67a; --gold-dim:#8a6d1f;
+  --up:#2fbf71; --down:#f0524f; --flat:#e8b93e;
+  --radius:16px; --shadow:0 10px 30px rgba(0,0,0,.45);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:radial-gradient(1100px 500px at 80% -10%,#2a2110 0%,transparent 55%),radial-gradient(900px 600px at -10% 0%,#12203a 0%,transparent 50%),var(--bg);
+  color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  line-height:1.5;-webkit-font-smoothing:antialiased;padding-bottom:env(safe-area-inset-bottom)}
+a{color:var(--gold2);text-decoration:none}
+a:hover{text-decoration:underline}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:6px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px 48px}
+/* Header */
+header.top{position:sticky;top:0;z-index:50;background:rgba(11,14,20,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top-in{max-width:1180px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.brand img{width:44px;height:44px;border-radius:12px}
+.brand h1{font-size:1.15rem;letter-spacing:.2px;white-space:nowrap}
+.brand h1 .q{color:var(--gold2)}
+.brand p{font-size:.78rem;color:var(--muted);white-space:nowrap}
+.top-actions{margin-left:auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border:1px solid var(--line);border-radius:999px;font-size:.78rem;color:var(--muted);background:var(--card)}
+.chip b{color:var(--text);font-weight:600}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--faint);flex:none}
+.dot.open{background:var(--up);box-shadow:0 0 8px var(--up)}
+.dot.closed{background:var(--down)}
+.dot.warn{background:var(--flat);box-shadow:0 0 8px var(--flat)}
+.btn{background:linear-gradient(180deg,#f0cd62,#d9ae2e);color:#1a1405;border:none;border-radius:10px;padding:8px 16px;font-weight:700;font-size:.88rem}
+.btn:hover{filter:brightness(1.07)}
+.btn.ghost{background:var(--card);color:var(--text);border:1px solid var(--line);font-weight:600}
+.btn.small{padding:5px 12px;font-size:.8rem;border-radius:8px}
+/* Nav */
+nav.tabs{display:flex;gap:6px;overflow-x:auto;padding:14px 2px 4px;scrollbar-width:none}
+nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs button{background:transparent;border:1px solid transparent;color:var(--muted);padding:8px 15px;border-radius:999px;font-weight:600;font-size:.9rem;white-space:nowrap}
+nav.tabs button:hover{color:var(--text)}
+nav.tabs button[aria-selected="true"]{background:var(--card2);border-color:var(--gold-dim);color:var(--gold2)}
+section.page{display:none;animation:fade .25s ease}
+section.page.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+/* Cards & grid */
+.grid{display:grid;gap:16px;margin-top:16px}
+.g2{grid-template-columns:repeat(2,1fr)} .g3{grid-template-columns:repeat(3,1fr)}
+.span2{grid-column:span 2}
+.card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
+.card h2{font-size:1rem;letter-spacing:.4px;text-transform:uppercase;color:var(--gold2);margin-bottom:12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.card h2 .sub{margin-left:auto;text-transform:none;letter-spacing:0;color:var(--faint);font-size:.75rem;font-weight:500}
+.muted{color:var(--muted)} .small{font-size:.85rem} .tiny{font-size:.76rem;color:var(--faint)}
+/* Hero price */
+.hero{background:linear-gradient(135deg,#1d1a0e,#141926 55%);border:1px solid #3a2f14}
+.price-row{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.price{font-size:clamp(2.4rem,7vw,3.6rem);font-weight:800;letter-spacing:-.5px;font-variant-numeric:tabular-nums}
+.price .cur{font-size:.45em;color:var(--gold2);font-weight:700}
+.arrow{font-size:1.6rem;font-weight:800}
+.up{color:var(--up)} .down{color:var(--down)} .flat{color:var(--flat)}
+.stat-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.stat{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:12px;padding:9px 13px;min-width:118px;flex:1}
+.stat .k{font-size:.7rem;text-transform:uppercase;letter-spacing:.6px;color:var(--faint)}
+.stat .v{font-weight:700;font-variant-numeric:tabular-nums;margin-top:2px}
+.badge{display:inline-block;padding:2px 9px;border-radius:999px;font-size:.72rem;font-weight:700;letter-spacing:.3px}
+.badge.up{background:rgba(47,191,113,.15);color:#5fe39d}
+.badge.down{background:rgba(240,82,79,.15);color:#ff8a87}
+.badge.flat{background:rgba(232,185,62,.15);color:var(--gold2)}
+.badge.grey{background:rgba(154,166,191,.15);color:var(--muted)}
+.badge.stale{background:rgba(240,82,79,.18);color:#ff8a87}
+canvas.chart{width:100%;display:block}
+#spark{height:74px;margin-top:14px}
+#mainChart{height:340px}
+/* Bias */
+.bias-big{font-size:1.9rem;font-weight:800;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.meter{height:10px;border-radius:99px;background:linear-gradient(90deg,var(--down),#5a4a1a 50%,var(--up));position:relative;margin:16px 0 6px}
+.meter .pin{position:absolute;top:-4px;width:18px;height:18px;border-radius:50%;background:#fff;border:3px solid #111;transform:translateX(-50%);transition:left .6s ease;box-shadow:0 2px 8px rgba(0,0,0,.6)}
+.meter-labels{display:flex;justify-content:space-between;font-size:.72rem;color:var(--faint);text-transform:uppercase;letter-spacing:.5px}
+.conf-bar{height:8px;background:#0d1120;border-radius:99px;overflow:hidden;margin-top:6px}
+.conf-fill{height:100%;background:linear-gradient(90deg,var(--gold-dim),var(--gold2));border-radius:99px;transition:width .6s ease}
+ul.why{list-style:none;margin-top:12px;display:grid;gap:9px}
+ul.why li{display:flex;gap:10px;align-items:flex-start;font-size:.92rem}
+ul.why .ic{flex:none;width:22px;height:22px;border-radius:7px;display:grid;place-items:center;font-size:.8rem;font-weight:800;margin-top:1px}
+.ic.up{background:rgba(47,191,113,.16);color:#5fe39d}.ic.down{background:rgba(240,82,79,.16);color:#ff8a87}.ic.flat{background:rgba(232,185,62,.16);color:var(--gold2)}
+/* Lists */
+ul.clean{list-style:none;display:grid;gap:10px}
+ul.clean li{display:flex;gap:10px;align-items:flex-start}
+ul.clean .bullet{color:var(--gold);font-weight:800}
+.session-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px dashed var(--line);font-size:.92rem}
+.session-row:last-child{border-bottom:none}
+.sess{display:flex;align-items:center;gap:9px;font-weight:600}
+/* News */
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin:16px 0 4px}
+.filters button{background:var(--card);border:1px solid var(--line);color:var(--muted);padding:6px 14px;border-radius:999px;font-size:.85rem;font-weight:600}
+.filters button[aria-pressed="true"]{border-color:var(--gold-dim);color:var(--gold2);background:var(--card2)}
+.news-item{padding:16px 0;border-bottom:1px solid var(--line)}
+.news-item:last-child{border-bottom:none}
+.news-item h3{font-size:1.02rem;line-height:1.4}
+.news-meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:7px 0;font-size:.78rem;color:var(--faint)}
+.news-why{font-size:.9rem;color:var(--muted)}
+.news-why b{color:var(--text)}
+/* Calendar */
+.cal-item{display:grid;grid-template-columns:86px 1fr auto;gap:14px;padding:14px 0;border-bottom:1px solid var(--line);align-items:start}
+.cal-item:last-child{border-bottom:none}
+.cal-time{font-weight:700;font-variant-numeric:tabular-nums}
+.cal-time .d{display:block;font-size:.74rem;color:var(--faint);font-weight:500}
+.cal-vals{font-size:.82rem;color:var(--muted);margin-top:3px;font-variant-numeric:tabular-nums}
+.cal-vals b{color:var(--text)}
+.imp{font-size:.7rem;font-weight:800;letter-spacing:.5px;padding:3px 9px;border-radius:6px;text-transform:uppercase;white-space:nowrap}
+.imp.High{background:rgba(240,82,79,.18);color:#ff8a87}
+.imp.Medium{background:rgba(232,185,62,.16);color:var(--gold2)}
+.imp.Low{background:rgba(154,166,191,.15);color:var(--muted)}
+.imp.Holiday{background:rgba(120,140,255,.16);color:#a9bcff}
+.past{opacity:.55}
+.countdown{font-size:.78rem;color:var(--gold2);font-weight:700}
+/* Tables / sources */
+table.src{width:100%;border-collapse:collapse;font-size:.9rem}
+table.src th,table.src td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+table.src th{color:var(--gold2);text-transform:uppercase;font-size:.72rem;letter-spacing:.6px}
+.legend{display:grid;gap:10px}
+.legend div{display:flex;gap:10px;align-items:flex-start}
+.tag{flex:none;font-size:.68rem;font-weight:800;letter-spacing:.5px;text-transform:uppercase;padding:3px 8px;border-radius:6px;margin-top:2px}
+.tag.fact{background:rgba(47,191,113,.16);color:#5fe39d}
+.tag.interp{background:rgba(232,185,62,.16);color:var(--gold2)}
+.tag.ai{background:rgba(120,140,255,.18);color:#a9bcff}
+.notice{border:1px solid #3a2f14;background:rgba(227,185,62,.06);border-radius:12px;padding:14px 16px;font-size:.9rem}
+.error-box{border:1px solid rgba(240,82,79,.4);background:rgba(240,82,79,.07);border-radius:12px;padding:14px 16px;font-size:.9rem}
+.loading{color:var(--muted);font-size:.92rem}
+.loading::after{content:"";display:inline-block;width:14px;height:14px;margin-left:8px;border:2px solid var(--line);border-top-color:var(--gold);border-radius:50%;vertical-align:-2px;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.seg{display:inline-flex;background:#0d1120;border:1px solid var(--line);border-radius:10px;padding:3px;gap:2px}
+.seg button{background:transparent;border:none;color:var(--muted);padding:5px 13px;border-radius:8px;font-weight:700;font-size:.85rem}
+.seg button[aria-pressed="true"]{background:var(--card2);color:var(--gold2)}
+footer{margin-top:36px;border-top:1px solid var(--line);padding-top:18px;color:var(--faint);font-size:.82rem;display:grid;gap:8px}
+.kv{display:flex;justify-content:space-between;gap:14px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:.93rem}
+.kv:last-child{border-bottom:none}
+.kv .k{color:var(--muted)} .kv .v{font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+h2.section-title{font-size:1.35rem;margin-top:22px}
+p.lead{color:var(--muted);margin-top:6px;max-width:760px}
+@media(max-width:900px){.g3{grid-template-columns:1fr 1fr}.span2{grid-column:span 2}}
+@media(max-width:640px){
+  .g2,.g3{grid-template-columns:1fr}.span2{grid-column:span 1}
+  .brand p{display:none}.brand h1{font-size:1rem}
+  .cal-item{grid-template-columns:70px 1fr}.cal-item .imp{grid-column:2;justify-self:start}
+  #mainChart{height:260px}.card{padding:16px}
+  .top-in{padding:10px 14px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <div class="brand">
+      <img src="icons/icon-192.png" alt="Qasim Gold Intelligence logo">
+      <div>
+        <h1><span class="q">Qasim</span> Gold Intelligence</h1>
+        <p>XAUUSD information, news &amp; market analysis</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <span class="chip" id="marketChip" title="Indicative spot gold market status"><span class="dot" id="marketDot"></span><b id="marketChipText">Checking market…</b></span>
+      <span class="chip">v1.0</span>
+      <button class="btn ghost small" id="installBtn" hidden>Install app</button>
+      <button class="btn small" id="refreshBtn" type="button">Refresh</button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav class="tabs" role="tablist" aria-label="Sections">
+    <button role="tab" aria-selected="true" data-page="dashboard">Dashboard</button>
+    <button role="tab" aria-selected="false" data-page="chart">Chart &amp; Technicals</button>
+    <button role="tab" aria-selected="false" data-page="news">News</button>
+    <button role="tab" aria-selected="false" data-page="calendar">Economic Calendar</button>
+    <button role="tab" aria-selected="false" data-page="context">Market Context</button>
+    <button role="tab" aria-selected="false" data-page="sources">Sources &amp; Transparency</button>
+    <button role="tab" aria-selected="false" data-page="help">Install &amp; Help</button>
+  </nav>
+
+  <!-- ============ DASHBOARD ============ -->
+  <section class="page active" id="page-dashboard" aria-label="Dashboard">
+    <div class="grid g2">
+      <div class="card hero span2">
+        <h2>XAUUSD — Spot Gold <span class="sub" id="spotUpdated">Loading live price…</span></h2>
+        <div class="price-row">
+          <div class="price"><span class="cur">$</span><span id="spotPrice">—</span></div>
+          <div class="arrow" id="spotArrow" aria-hidden="true"></div>
+          <div>
+            <div id="spotChange"><span class="badge grey">24h change loading</span></div>
+            <div class="tiny" id="spotSessionChange"></div>
+          </div>
+        </div>
+        <canvas id="spark" class="chart" aria-label="Recent gold price sparkline (PAXG proxy)"></canvas>
+        <div class="stat-row">
+          <div class="stat"><div class="k">24h High*</div><div class="v" id="statHigh">—</div></div>
+          <div class="stat"><div class="k">24h Low*</div><div class="v" id="statLow">—</div></div>
+          <div class="stat"><div class="k">24h Change*</div><div class="v" id="statChange">—</div></div>
+          <div class="stat"><div class="k">Trend (1h)</div><div class="v" id="statTrend">—</div></div>
+        </div>
+        <p class="tiny" style="margin-top:12px">Spot price source: <a href="https://gold-api.com" target="_blank" rel="noopener">Gold-API.com</a> (free, updates about every 30 seconds). *24h high/low/change use Binance PAXG (tokenised gold) as a close proxy — see Sources. This is reference pricing, not your broker's quote; spreads and exact prices differ by broker.</p>
+        <div id="spotError"></div>
+      </div>
+
+      <div class="card">
+        <h2>Today's Gold Bias <span class="sub">Rule-based estimate</span></h2>
+        <div class="bias-big"><span id="biasLabel">Analysing…</span><span class="badge grey" id="biasScoreBadge"></span></div>
+        <div class="meter" aria-hidden="true"><div class="pin" id="biasPin" style="left:50%"></div></div>
+        <div class="meter-labels"><span>Bearish</span><span>Neutral</span><span>Bullish</span></div>
+        <div style="margin-top:14px">
+          <div class="small muted">Confidence in this bias: <b id="confLabel" style="color:var(--text)">—</b></div>
+          <div class="conf-bar"><div class="conf-fill" id="confFill" style="width:0%"></div></div>
+          <p class="tiny" style="margin-top:6px">Confidence reflects how strongly the measured factors agree and how complete the data is. It is <b>not</b> a probability that price will move that way, and nothing here is guaranteed.</p>
+        </div>
+        <h3 class="small" style="margin-top:16px;color:var(--gold2);text-transform:uppercase;letter-spacing:.5px">Why?</h3>
+        <ul class="why" id="biasWhy"><li class="loading">Collecting market factors</li></ul>
+      </div>
+
+      <div class="card">
+        <h2>Market Status <span class="sub" id="localClock"></span></h2>
+        <div id="marketStatusBody"><p class="loading">Checking sessions</p></div>
+        <div style="margin-top:10px" id="sessionList"></div>
+        <p class="tiny" style="margin-top:10px">Indicative spot-market hours (UTC-based). Your broker's exact open/close and holiday hours may differ — always confirm in MT5.</p>
+      </div>
+
+      <div class="card">
+        <h2>What to Watch Today</h2>
+        <ul class="clean" id="watchList"><li class="loading">Building today's watch list</li></ul>
+      </div>
+
+      <div class="card">
+        <h2>Potential Risks Today</h2>
+        <ul class="clean" id="riskList"><li class="loading">Assessing risks</li></ul>
+      </div>
+
+      <div class="card">
+        <h2>Next Important Events <span class="sub">Your local time</span></h2>
+        <div id="nextEvents"><p class="loading">Loading calendar</p></div>
+        <p class="tiny" style="margin-top:10px"><a href="#" data-goto="calendar">Open full economic calendar →</a></p>
+      </div>
+
+      <div class="card">
+        <h2>USD &amp; Yields Snapshot</h2>
+        <div id="usdYieldsBody"><p class="loading">Loading USD and yield data</p></div>
+      </div>
+
+      <div class="card span2">
+        <h2>Top Gold News <span class="sub" id="newsUpdated"></span></h2>
+        <div id="topNews"><p class="loading">Collecting latest headlines</p></div>
+        <p class="tiny" style="margin-top:10px"><a href="#" data-goto="news">Open all news →</a> · Headlines from the GDELT global news index. Impact labels are automated interpretation, not facts.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CHART ============ -->
+  <section class="page" id="page-chart" aria-label="Chart and technicals">
+    <h2 class="section-title">Chart &amp; Technicals</h2>
+    <p class="lead">Candles use Binance <b>PAXG/USDT</b> (PAX Gold, a token backed 1:1 by physical gold) because it is free, live and tracks spot gold closely. It is a <b>proxy</b>: small differences from your broker's XAUUSD are normal.</p>
+    <div class="grid g2">
+      <div class="card span2">
+        <h2>PAXG/USDT Price <span class="sub">
+          <span class="seg" role="group" aria-label="Chart timeframe">
+            <button data-interval="15m" aria-pressed="false">15m</button>
+            <button data-interval="1h" aria-pressed="true">1h</button>
+            <button data-interval="4h" aria-pressed="false">4h</button>
+            <button data-interval="1d" aria-pressed="false">1D</button>
+          </span></span></h2>
+        <canvas id="mainChart" class="chart" aria-label="Gold proxy price chart with moving averages"></canvas>
+        <p class="tiny" id="chartNote" style="margin-top:10px">Gold line = close price · Blue = MA20 · Purple = MA50 · Dashed = recent support/resistance. Source: Binance public market data.</p>
+        <div id="chartError"></div>
+      </div>
+      <div class="card">
+        <h2>Technical Indicators <span class="sub" id="techTf">1h timeframe</span></h2>
+        <div id="techBody"><p class="loading">Calculating indicators</p></div>
+        <p class="tiny" style="margin-top:10px">Calculated in this app from the returned candles only. Indicators describe the recent past; they do not predict the future.</p>
+      </div>
+      <div class="card">
+        <h2>Volume &amp; Activity (Proxy)</h2>
+        <div id="volumeBody"><p class="loading">Loading activity data</p></div>
+        <div class="notice" style="margin-top:14px"><b>Why a proxy?</b> Spot XAUUSD trades over-the-counter between banks and brokers worldwide — there is no single exchange, so true global buy/sell volume does not exist as one reliable number. Anyone claiming exact global XAUUSD volume is guessing. This app shows Binance PAXG volume and taker-buy share as the closest free, verifiable activity indicator, clearly labelled.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ NEWS ============ -->
+  <section class="page" id="page-news" aria-label="News">
+    <h2 class="section-title">Gold &amp; USD News</h2>
+    <p class="lead">Recent headlines from the <a href="https://www.gdeltproject.org" target="_blank" rel="noopener">GDELT</a> global news index (free, no key), covering gold, the Federal Reserve, the US dollar, inflation, yields, oil and geopolitics over the last few days. Headlines, times and links are factual; “why it may matter” and impact labels are automated rule-based interpretation.</p>
+    <div class="filters" role="group" aria-label="News category filter">
+      <button data-newsfilter="all" aria-pressed="true">All</button>
+      <button data-newsfilter="gold" aria-pressed="false">Gold</button>
+      <button data-newsfilter="fed" aria-pressed="false">Fed &amp; Rates</button>
+      <button data-newsfilter="usd" aria-pressed="false">USD &amp; Economy</button>
+      <button data-newsfilter="geo" aria-pressed="false">Geopolitics &amp; Oil</button>
+    </div>
+    <div class="grid"><div class="card">
+      <h2>Latest Headlines <span class="sub" id="newsPageUpdated"></span></h2>
+      <div id="newsList"><p class="loading">Collecting headlines — the free news source is rate-limited, so this can take a minute or two. Cached headlines appear first when available.</p></div>
+      <div id="newsError"></div>
+    </div></div>
+  </section>
+
+  <!-- ============ CALENDAR ============ -->
+  <section class="page" id="page-calendar" aria-label="Economic calendar">
+    <h2 class="section-title">Economic Calendar</h2>
+    <p class="lead">USD events that can move gold — FOMC, CPI, PCE, NFP, GDP, ISM/PMI, retail sales, Fed speeches and more — plus major holidays. Times are shown in <b>your device timezone</b>. Forecast/previous/actual values are shown exactly as published; blank means not published yet.</p>
+    <div class="grid"><div class="card">
+      <h2>This Week &amp; Next <span class="sub" id="calUpdated"></span></h2>
+      <div id="calendarList"><p class="loading">Loading economic calendar</p></div>
+      <div id="calendarError"></div>
+      <p class="tiny" style="margin-top:12px">Source: Forex Factory weekly calendar feed (<a href="https://www.forexfactory.com/calendar" target="_blank" rel="noopener">forexfactory.com/calendar</a>). If the feed is blocked by your browser, use that link directly — the app will say so rather than invent events.</p>
+    </div></div>
+  </section>
+
+  <!-- ============ CONTEXT ============ -->
+  <section class="page" id="page-context" aria-label="Market context">
+    <h2 class="section-title">Market Context</h2>
+    <p class="lead">The bigger picture behind gold: dollar, yields, rate expectations, risk sentiment and geopolitics — combined into one plain-English summary.</p>
+    <div class="grid g2">
+      <div class="card span2">
+        <h2>AI Gold Market Analyst <span class="sub">Automated rule-based synthesis</span></h2>
+        <div id="analystBody"><p class="loading">Synthesising market factors</p></div>
+        <p class="tiny" style="margin-top:12px">This section is generated inside the app by transparent rules from the live data above — it is not a live large-language model and it cannot know anything beyond the listed sources. Treat it as organised interpretation, not advice.</p>
+      </div>
+      <div class="card">
+        <h2>Why Is Gold Moving?</h2>
+        <div id="whyMovingBody"><p class="loading">Analysing drivers</p></div>
+      </div>
+      <div class="card">
+        <h2>Key Drivers</h2>
+        <div id="driversBody"><p class="loading">Loading drivers</p></div>
+      </div>
+      <div class="card span2">
+        <h2>Important Recent Events Still in Play</h2>
+        <div id="historyBody"><p class="loading">Reviewing recent important headlines</p></div>
+      </div>
+      <div class="card span2">
+        <h2>Daily Gold Market Summary</h2>
+        <div id="dailySummary"><p class="loading">Preparing summary</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SOURCES ============ -->
+  <section class="page" id="page-sources" aria-label="Sources and transparency">
+    <h2 class="section-title">Sources &amp; Transparency</h2>
+    <p class="lead">Every number in this app comes from a free public source listed below. Nothing is invented: if a source fails, the app shows “unavailable” and the last successful update time instead of fake data.</p>
+    <div class="grid">
+      <div class="card">
+        <h2>How to Read This App</h2>
+        <div class="legend">
+          <div><span class="tag fact">Fact</span><p class="small">Confirmed data from a named source: prices, headlines, event times, published values.</p></div>
+          <div><span class="tag interp">Interpretation</span><p class="small">Rule-based reading of facts, e.g. a headline labelled “potentially bullish for gold”. Reasonable people can disagree.</p></div>
+          <div><span class="tag ai">Automated analysis</span><p class="small">The bias score and analyst summary, computed in-app from the factors shown. No hidden model, no guaranteed signals.</p></div>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Data Sources (All Free, No API Keys)</h2>
+        <div style="overflow-x:auto">
+        <table class="src">
+          <thead><tr><th>Data</th><th>Source</th><th>Freshness &amp; limits</th></tr></thead>
+          <tbody>
+            <tr><td>Spot XAU price</td><td><a href="https://gold-api.com" target="_blank" rel="noopener">Gold-API.com</a></td><td>Updates about every 30s. Reference price, not a broker quote.</td></tr>
+            <tr><td>Chart, technicals, volume proxy</td><td><a href="https://www.binance.com/en/trade/PAXG_USDT" target="_blank" rel="noopener">Binance PAXG/USDT</a> public data</td><td>Live. PAXG is tokenised gold — a close proxy, not spot XAUUSD itself.</td></tr>
+            <tr><td>News headlines</td><td><a href="https://www.gdeltproject.org" target="_blank" rel="noopener">GDELT DOC API</a></td><td>Global news index, last few days. Rate-limited; cached ~15 min. Headline quality varies — always open the original.</td></tr>
+            <tr><td>Economic calendar</td><td><a href="https://www.forexfactory.com/calendar" target="_blank" rel="noopener">Forex Factory</a> weekly feed</td><td>This week + next week when published. Some browsers block the feed; the app then links you to the calendar directly.</td></tr>
+            <tr><td>USD basket (proxy)</td><td><a href="https://frankfurter.dev" target="_blank" rel="noopener">Frankfurter / ECB reference rates</a></td><td>Daily ECB reference rates vs EUR, GBP, JPY, CHF, CAD, AUD. A proxy for dollar strength, not the official DXY index.</td></tr>
+            <tr><td>Treasury yields</td><td><a href="https://fred.stlouisfed.org" target="_blank" rel="noopener">FRED</a> (Federal Reserve Bank of St. Louis)</td><td>Daily 10Y (DGS10), 2Y (DGS2) and 10Y real yield (DFII10). Published with a lag of about one business day.</td></tr>
+            <tr><td>Market hours &amp; sessions</td><td>Computed in-app (UTC)</td><td>Indicative only. Broker hours and holiday schedules differ.</td></tr>
+          </tbody>
+        </table>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Honest Limitations</h2>
+        <ul class="clean">
+          <li><span class="bullet">•</span><span><b>No true global XAUUSD volume exists</b> because spot gold is decentralised. PAXG activity is shown as a labelled proxy instead.</span></li>
+          <li><span class="bullet">•</span><span><b>News impact labels are keyword rules</b>, not a human analyst. A headline can be mislabelled — read the original before acting on it.</span></li>
+          <li><span class="bullet">•</span><span><b>The bias is an estimate from a few measurable factors.</b> Gold also moves on positioning, options flows and sudden events this app cannot see.</span></li>
+          <li><span class="bullet">•</span><span><b>Free sources can be delayed or rate-limited.</b> Stale data is marked with its last update time.</span></li>
+          <li><span class="bullet">•</span><span><b>No trades are placed and no signals are sold.</b> This app is information and research only.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ HELP ============ -->
+  <section class="page" id="page-help" aria-label="Install and help">
+    <h2 class="section-title">Install &amp; Help</h2>
+    <p class="lead">One app, same data on phone and laptop. Everything is free; no account and no API key is needed.</p>
+    <div class="grid g2">
+      <div class="card">
+        <h2>Android Phone</h2>
+        <ul class="clean">
+          <li><span class="bullet">1.</span><span><b>APK (recommended):</b> download <b>QasimGoldIntelligence-v1.apk</b>, open it, and allow “Install anyway” if Play Protect asks (this is normal for apps installed outside the Play Store). Then open “Qasim Gold Intelligence” like any app.</span></li>
+          <li><span class="bullet">2.</span><span><b>Or PWA:</b> open this page in Chrome, tap the <b>⋮</b> menu → <b>Add to Home screen / Install app</b>.</span></li>
+          <li><span class="bullet">3.</span><span>The app needs internet for live prices and news. The shell opens offline and shows the last saved data with its timestamp.</span></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h2>Laptop / Desktop</h2>
+        <ul class="clean">
+          <li><span class="bullet">1.</span><span>Open this page in <b>Chrome or Edge</b>, then click the <b>install icon</b> in the address bar (or ⋮ menu → <b>Install Qasim Gold Intelligence</b>). It becomes a desktop app with its own window and icon.</span></li>
+          <li><span class="bullet">2.</span><span>Best hosting is free <b>GitHub Pages</b>: put these files in a repository, enable Pages, and open the link on both devices. Steps are in the project README.</span></li>
+          <li><span class="bullet">3.</span><span>Opening <b>index.html</b> directly from a folder also works in most browsers, but some block data requests from local files. If data stays “unavailable”, use GitHub Pages or run a tiny local server (<code>python3 -m http.server</code>).</span></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h2>Updating</h2>
+        <ul class="clean">
+          <li><span class="bullet">•</span><span><b>PWA:</b> updates automatically next time you open it online (the version label in the header shows the current version).</span></li>
+          <li><span class="bullet">•</span><span><b>APK:</b> install the newer APK over the old one; your cached data stays.</span></li>
+          <li><span class="bullet">•</span><span><b>Developers:</b> edit <code>index.html</code>, bump the version, run <code>./build.sh</code> to rebuild the APK. See README.</span></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h2>Troubleshooting</h2>
+        <ul class="clean">
+          <li><span class="bullet">•</span><span><b>Price not updating:</b> check internet, then tap Refresh. The header shows the last successful update time.</span></li>
+          <li><span class="bullet">•</span><span><b>News empty:</b> the free GDELT source allows about one request every 5 seconds and sometimes rate-limits. Wait a minute and refresh; cached headlines are shown meanwhile.</span></li>
+          <li><span class="bullet">•</span><span><b>Calendar unavailable:</b> some browsers block the calendar feed. Use the Forex Factory link shown in that section, or use the Android APK where it loads directly.</span></li>
+          <li><span class="bullet">•</span><span><b>Price differs from MT5:</b> normal — different feed, spread and timing. Use MT5 for execution decisions.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div><b style="color:var(--gold2)">Qasim Gold Intelligence v1.0</b> — a personal gold intelligence center built for Qasim. Free data sources only; no accounts, no API keys, no tracking.</div>
+    <div><b>Disclaimer:</b> This application provides information, research and analytical estimates only. It does not guarantee future price movements, does not place trades, and is not financial advice. Trading gold involves substantial risk of loss. Always verify important information with the original source and make your own decisions.</div>
+    <div id="footerUpdated"></div>
+  </footer>
+</div>
+<script>
+"use strict";
+/* ================= Qasim Gold Intelligence v1.0 =================
+   Free data only, no API keys. Facts come from named sources;
+   bias/impact labels are transparent in-app rules.            */
+const $ = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt$ = (n,d=2) => n==null||!isFinite(n) ? "—" : "$" + Number(n).toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d});
+const fmtPct = (n,d=2) => n==null||!isFinite(n) ? "—" : (n>0?"+":"") + n.toFixed(d) + "%";
+const fmtNum = (n,d=2) => n==null||!isFinite(n) ? "—" : Number(n).toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d});
+const timeAgo = ts => { if(!ts) return "never"; const s=Math.max(0,(Date.now()-ts)/1000);
+  if(s<60) return Math.floor(s)+"s ago"; if(s<3600) return Math.floor(s/60)+"m ago";
+  if(s<86400) return Math.floor(s/3600)+"h ago"; return Math.floor(s/86400)+"d ago"; };
+const fmtDT = ts => new Date(ts).toLocaleString([], {weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"});
+const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
+
+const S = { // app state
+  spot:null, spotAt:0, spotErr:null, spotDayOpen:null,
+  ticker:null, klines:{}, interval:"1h", tech:null,
+  usd:null, yields:null, news:[], newsAt:0, newsErr:null,
+  calendar:[], calAt:0, calErr:null, bias:null, newsFilter:"all"
+};
+const CACHE_KEY="qgi_cache_v1";
+function cacheSave(){ try{ localStorage.setItem(CACHE_KEY, JSON.stringify({
+  news:S.news, newsAt:S.newsAt, calendar:S.calendar, calAt:S.calAt,
+  yields:S.yields, usd:S.usd, spot:S.spot, spotAt:S.spotAt,
+  spotDay:S.spotDayOpen })); }catch(e){} }
+function cacheLoad(){ try{ const c=JSON.parse(localStorage.getItem(CACHE_KEY)||"null"); if(!c) return;
+  if(c.news?.length){S.news=c.news;S.newsAt=c.newsAt||0;}
+  if(c.calendar?.length){S.calendar=c.calendar;S.calAt=c.calAt||0;}
+  S.yields=c.yields||null; S.usd=c.usd||null;
+  if(c.spot){S.spot=c.spot;S.spotAt=c.spotAt||0;}
+  const today=new Date().toDateString();
+  if(c.spotDay && c.spotDay.day===today) S.spotDayOpen=c.spotDay;
+}catch(e){} }
+
+async function fetchJSON(url, timeout=20000){
+  const ctl=new AbortController(); const t=setTimeout(()=>ctl.abort(),timeout);
+  try{ const r=await fetch(url,{signal:ctl.signal,cache:"no-store"});
+    if(!r.ok) throw new Error("HTTP "+r.status);
+    return await r.json();
+  } finally{ clearTimeout(t); }
+}
+async function fetchText(url, timeout=20000){
+  const ctl=new AbortController(); const t=setTimeout(()=>ctl.abort(),timeout);
+  try{ const r=await fetch(url,{signal:ctl.signal,cache:"no-store"});
+    if(!r.ok) throw new Error("HTTP "+r.status);
+    return await r.text();
+  } finally{ clearTimeout(t); }
+}
+/* Some free feeds (calendar, FRED) send no CORS headers. In the Android
+   app they load directly; in a browser we try a free public proxy as a
+   fallback and validate the content before trusting it. */
+async function fetchTextSmart(url, validate){
+  try{ const t=await fetchText(url); if(validate(t)) return t; throw new Error("unexpected content"); }
+  catch(e1){
+    const proxied="https://api.allorigins.win/raw?url="+encodeURIComponent(url);
+    const t=await fetchText(proxied,25000);
+    if(validate(t)) return t;
+    throw new Error("source blocked or rate-limited");
+  }
+}
+
+/* ---------- Tabs ---------- */
+function showPage(name){
+  $$("nav.tabs button").forEach(b=>b.setAttribute("aria-selected", b.dataset.page===name ? "true":"false"));
+  $$("section.page").forEach(p=>p.classList.toggle("active", p.id==="page-"+name));
+  if(name==="chart") drawMainChart();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+$$("nav.tabs button").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
+document.addEventListener("click",e=>{
+  const g=e.target.closest("[data-goto]"); if(g){ e.preventDefault(); showPage(g.dataset.goto); }
+});
+
+/* ---------- Spot price (Gold-API) ---------- */
+async function loadSpot(){
+  try{
+    const d=await fetchJSON("https://api.gold-api.com/price/XAU",15000);
+    if(!d || !isFinite(d.price)) throw new Error("bad price payload");
+    S.spot=d.price; S.spotAt=Date.now(); S.spotErr=null;
+    const today=new Date().toDateString();
+    if(!S.spotDayOpen || S.spotDayOpen.day!==today)
+      S.spotDayOpen={day:today, price:d.price, high:d.price, low:d.price};
+    else { S.spotDayOpen.high=Math.max(S.spotDayOpen.high,d.price);
+           S.spotDayOpen.low=Math.min(S.spotDayOpen.low,d.price); }
+    cacheSave();
+  }catch(e){ S.spotErr=e.message||"unavailable"; }
+  renderSpot(); computeBias();
+}
+function renderSpot(){
+  const stale = S.spotAt && (Date.now()-S.spotAt > 180000);
+  $("#spotPrice").textContent = S.spot==null ? "—" : fmtNum(S.spot,2);
+  $("#spotUpdated").innerHTML = S.spotAt
+    ? "Updated "+timeAgo(S.spotAt)+" · "+new Date(S.spotAt).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit",second:"2-digit"})
+      + (stale?' <span class="badge stale">STALE</span>':"")
+    : "Live price unavailable";
+  const chg = S.ticker ? parseFloat(S.ticker.priceChangePercent) : null;
+  const arrow=$("#spotArrow");
+  if(chg==null){ arrow.textContent=""; $("#spotChange").innerHTML='<span class="badge grey">24h change unavailable</span>'; }
+  else{
+    arrow.textContent = chg>0.02?"▲":chg<-0.02?"▼":"◆";
+    arrow.className="arrow "+(chg>0.02?"up":chg<-0.02?"down":"flat");
+    $("#spotChange").innerHTML='<span class="badge '+(chg>0.02?"up":chg<-0.02?"down":"flat")+'">24h '+fmtPct(chg)+' (PAXG proxy)</span>';
+  }
+  if(S.spot!=null && S.spotDayOpen){
+    const d=S.spot-S.spotDayOpen.price, p=d/S.spotDayOpen.price*100;
+    $("#spotSessionChange").textContent="Since first check today: "+(d>=0?"+":"−")+"$"+fmtNum(Math.abs(d),2)+" ("+fmtPct(p)+") · observed range $"+fmtNum(S.spotDayOpen.low,2)+"–$"+fmtNum(S.spotDayOpen.high,2);
+  }
+  $("#spotError").innerHTML = S.spotErr
+    ? '<div class="error-box" style="margin-top:14px">Live spot price is currently unavailable ('+esc(S.spotErr)+'). '+(S.spotAt?"Showing the last successful price from "+timeAgo(S.spotAt)+".":"No price has been received yet.")+' The app will keep retrying every 35 seconds.</div>' : "";
+  if(S.ticker){
+    $("#statHigh").textContent=fmt$(parseFloat(S.ticker.highPrice));
+    $("#statLow").textContent=fmt$(parseFloat(S.ticker.lowPrice));
+    const c=parseFloat(S.ticker.priceChangePercent);
+    const el=$("#statChange"); el.textContent=fmtPct(c); el.className="v "+(c>0?"up":c<0?"down":"flat");
+  }
+  $("#footerUpdated").textContent="Last spot update: "+(S.spotAt?fmtDT(S.spotAt):"never")+" · News: "+(S.newsAt?fmtDT(S.newsAt):"never")+" · Calendar: "+(S.calAt?fmtDT(S.calAt):"never");
+}
+
+/* ---------- Binance PAXG proxy: ticker + klines ---------- */
+const BIN="https://data-api.binance.vision/api/v3";
+async function loadTicker(){
+  try{ S.ticker=await fetchJSON(BIN+"/ticker/24hr?symbol=PAXGUSDT",15000); }
+  catch(e){ /* keep old ticker; spot card explains proxy gaps */ }
+  renderSpot(); renderVolume();
+}
+async function loadKlines(interval){
+  const d=await fetchJSON(BIN+"/klines?symbol=PAXGUSDT&interval="+interval+"&limit=200",20000);
+  S.klines[interval]=d.map(k=>({t:k[0],o:+k[1],h:+k[2],l:+k[3],c:+k[4],v:+k[5],qv:+k[7],takerBuyQv:+k[10]}));
+  return S.klines[interval];
+}
+function sma(vals,n){ if(vals.length<n) return null; const s=vals.slice(-n); return s.reduce((a,b)=>a+b,0)/n; }
+function rsi(closes,n=14){
+  if(closes.length<n+1) return null; let g=0,l=0;
+  for(let i=closes.length-n;i<closes.length;i++){ const d=closes[i]-closes[i-1]; if(d>0)g+=d; else l-=d; }
+  if(l===0) return 100; const rs=(g/n)/(l/n); return 100-100/(1+rs);
+}
+function atr(kl,n=14){
+  if(kl.length<n+1) return null; let sum=0;
+  for(let i=kl.length-n;i<kl.length;i++){ const k=kl[i],pc=kl[i-1].c;
+    sum+=Math.max(k.h-k.l,Math.abs(k.h-pc),Math.abs(k.l-pc)); }
+  return sum/n;
+}
+function computeTech(kl){
+  if(!kl||kl.length<55) return null;
+  const closes=kl.map(k=>k.c), last=closes[closes.length-1];
+  const ma20=sma(closes,20), ma50=sma(closes,50);
+  const recent=kl.slice(-60);
+  const support=Math.min(...recent.map(k=>k.l)), resistance=Math.max(...recent.map(k=>k.h));
+  let trend="Sideways";
+  if(last>ma20&&ma20>ma50) trend="Uptrend";
+  else if(last<ma20&&ma20<ma50) trend="Downtrend";
+  else if(last>ma50) trend="Mildly up";
+  else if(last<ma50) trend="Mildly down";
+  const qv=kl.slice(-24).reduce((a,k)=>a+k.qv,0);
+  const tb=kl.slice(-24).reduce((a,k)=>a+k.takerBuyQv,0);
+  return {last,ma20,ma50,rsi:rsi(closes),atr:atr(kl),support,resistance,trend,
+          takerBuyPct: qv>0? tb/qv*100 : null};
+}
+async function refreshTechnicals(){
+  try{
+    const [k1h]=await Promise.all([loadKlines("1h")]);
+    S.tech=computeTech(k1h);
+    if(!S.klines[S.interval]) await loadKlines(S.interval);
+  }catch(e){
+    $("#chartError").innerHTML='<div class="error-box" style="margin-top:12px">Chart data is currently unavailable ('+esc(e.message)+'). Spot price above may still be live.</div>';
+  }
+  renderTech(); renderVolume(); drawSpark(); drawMainChart(); computeBias();
+}
+function renderTech(){
+  const kl=S.klines[S.interval]; const t=computeTech(kl||[]);
+  $("#techTf").textContent=S.interval+" timeframe";
+  if(S.tech) $("#statTrend").textContent=S.tech.trend;
+  if(!t){ $("#techBody").innerHTML='<p class="muted">Technical data unavailable right now.</p>'; return; }
+  const rsiNote=t.rsi==null?"—":t.rsi>=70?"Overbought zone":t.rsi<=30?"Oversold zone":t.rsi>=55?"Bullish momentum":t.rsi<=45?"Bearish momentum":"Neutral momentum";
+  const row=(k,v,note)=>'<div class="kv"><span class="k">'+k+'</span><span class="v">'+v+(note?' <span class="tiny" style="font-weight:500">'+note+'</span>':"")+'</span></div>';
+  $("#techBody").innerHTML=
+    row("Trend",esc(t.trend),"price vs MA20/MA50")+
+    row("RSI (14)",t.rsi==null?"—":t.rsi.toFixed(1),rsiNote)+
+    row("MA20",fmt$(t.ma20), t.last>t.ma20?"price above":"price below")+
+    row("MA50",fmt$(t.ma50), t.last>t.ma50?"price above":"price below")+
+    row("ATR (14) volatility",t.atr==null?"—":fmt$(t.atr),"typical candle range")+
+    row("Recent support (60 candles)",fmt$(t.support))+
+    row("Recent resistance (60 candles)",fmt$(t.resistance))+
+    row("Distance to support",fmtPct((t.last-t.support)/t.last*100))+
+    row("Distance to resistance",fmtPct((t.resistance-t.last)/t.last*100));
+}
+function renderVolume(){
+  const t=S.tech, tk=S.ticker;
+  if(!tk&&!t){ $("#volumeBody").innerHTML='<p class="muted">Activity data unavailable right now.</p>'; return; }
+  const row=(k,v,note)=>'<div class="kv"><span class="k">'+k+'</span><span class="v">'+v+(note?' <span class="tiny" style="font-weight:500">'+note+'</span>':"")+'</span></div>';
+  let html="";
+  if(tk){
+    html+=row("PAXG 24h volume",fmtNum(parseFloat(tk.volume),1)+" PAXG");
+    html+=row("PAXG 24h traded value",fmt$(parseFloat(tk.quoteVolume),0));
+    html+=row("PAXG 24h trades",fmtNum(parseInt(tk.count),0));
+  }
+  if(t&&t.takerBuyPct!=null){
+    const p=t.takerBuyPct;
+    html+=row("Taker-buy share (last 24 × 1h candles)",p.toFixed(1)+"%",
+      p>=55?"buyers more aggressive":p<=45?"sellers more aggressive":"balanced");
+    html+='<div class="conf-bar" style="margin:10px 0 4px"><div class="conf-fill" style="width:'+p.toFixed(1)+'%;background:linear-gradient(90deg,#2fbf71,#5fe39d)"></div></div>'+
+          '<div class="meter-labels"><span>Sell pressure</span><span>Buy pressure</span></div>';
+  }
+  html+='<p class="tiny" style="margin-top:10px">Taker-buy share = portion of traded value where the buyer crossed the spread (aggressive buying) on Binance PAXG. A sentiment proxy only.</p>';
+  $("#volumeBody").innerHTML=html;
+}
+
+/* ---------- Canvas charts ---------- */
+function setupCanvas(cv){
+  const r=cv.getBoundingClientRect(), dpr=window.devicePixelRatio||1;
+  cv.width=Math.max(50,r.width*dpr); cv.height=Math.max(50,r.height*dpr);
+  const ctx=cv.getContext("2d"); ctx.setTransform(dpr,0,0,dpr,0,0);
+  return {ctx,w:r.width,h:r.height};
+}
+function drawSpark(){
+  const kl=S.klines["1h"]; const cv=$("#spark"); if(!kl||!cv.offsetParent&&!cv.getBoundingClientRect().width) return;
+  const data=kl.slice(-48).map(k=>k.c); if(data.length<2) return;
+  const {ctx,w,h}=setupCanvas(cv);
+  const min=Math.min(...data),max=Math.max(...data),pad=(max-min)*0.12||1;
+  const X=i=>i/(data.length-1)*(w-8)+4, Y=v=>h-6-((v-(min-pad))/((max+pad)-(min-pad)))*(h-14);
+  const up=data[data.length-1]>=data[0];
+  ctx.beginPath(); data.forEach((v,i)=>i?ctx.lineTo(X(i),Y(v)):ctx.moveTo(X(i),Y(v)));
+  ctx.strokeStyle=up?"#2fbf71":"#f0524f"; ctx.lineWidth=2; ctx.stroke();
+  ctx.lineTo(X(data.length-1),h); ctx.lineTo(X(0),h); ctx.closePath();
+  ctx.fillStyle=up?"rgba(47,191,113,.12)":"rgba(240,82,79,.12)"; ctx.fill();
+}
+function drawMainChart(){
+  const cv=$("#mainChart"); const kl=S.klines[S.interval];
+  if(!cv||!kl||kl.length<10) return;
+  const {ctx,w,h}=setupCanvas(cv); if(w<60) return;
+  const data=kl.slice(-120), closes=data.map(k=>k.c);
+  const ma=(n)=>closes.map((_,i)=>i<n-1?null:closes.slice(i-n+1,i+1).reduce((a,b)=>a+b,0)/n);
+  const ma20=ma(20),ma50=ma(50);
+  const t=computeTech(kl);
+  let min=Math.min(...data.map(k=>k.l)),max=Math.max(...data.map(k=>k.h));
+  const pad=(max-min)*0.08||1; min-=pad; max+=pad;
+  const L=8,R=64,T=10,B=22, iw=w-L-R, ih=h-T-B;
+  const X=i=>L+i/(data.length-1)*iw, Y=v=>T+(1-(v-min)/(max-min))*ih;
+  ctx.font="11px sans-serif";
+  for(let g=0;g<=4;g++){ const v=min+(max-min)*g/4, y=Y(v);
+    ctx.strokeStyle="rgba(154,166,191,.14)"; ctx.beginPath(); ctx.moveTo(L,y); ctx.lineTo(L+iw,y); ctx.stroke();
+    ctx.fillStyle="#9aa6bf"; ctx.fillText(fmtNum(v,0),L+iw+8,y+4); }
+  const line=(vals,color,width)=>{ ctx.beginPath(); let started=false;
+    vals.forEach((v,i)=>{ if(v==null)return; started?ctx.lineTo(X(i),Y(v)):ctx.moveTo(X(i),Y(v)); started=true; });
+    ctx.strokeStyle=color; ctx.lineWidth=width; ctx.stroke(); };
+  if(t){ ctx.setLineDash([5,5]);
+    ctx.strokeStyle="rgba(47,191,113,.55)"; ctx.beginPath(); ctx.moveTo(L,Y(t.support)); ctx.lineTo(L+iw,Y(t.support)); ctx.stroke();
+    ctx.strokeStyle="rgba(240,82,79,.55)"; ctx.beginPath(); ctx.moveTo(L,Y(t.resistance)); ctx.lineTo(L+iw,Y(t.resistance)); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle="#5fe39d"; ctx.fillText("Support "+fmtNum(t.support,0),L+4,Y(t.support)-5);
+    ctx.fillStyle="#ff8a87"; ctx.fillText("Resistance "+fmtNum(t.resistance,0),L+4,Y(t.resistance)-5);
+  }
+  line(ma50,"#9a7bff",1.4); line(ma20,"#4da3ff",1.4); line(closes,"#e3b93e",2.2);
+  ctx.fillStyle="#6b7690";
+  const fmtT=ts=>new Date(ts).toLocaleString([],S.interval==="1d"?{day:"numeric",month:"short"}:{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"});
+  ctx.fillText(fmtT(data[0].t),L,h-6);
+  const last=fmtT(data[data.length-1].t);
+  ctx.fillText(last,L+iw-ctx.measureText(last).width,h-6);
+  $("#chartNote").innerHTML="Gold line = close · Blue = MA20 · Purple = MA50 · Dashed = recent support/resistance · "+data.length+" candles ("+S.interval+") · Source: Binance PAXG/USDT (proxy). Last candle "+fmtDT(data[data.length-1].t)+".";
+}
+$$("[data-interval]").forEach(b=>b.addEventListener("click",async()=>{
+  S.interval=b.dataset.interval;
+  $$("[data-interval]").forEach(x=>x.setAttribute("aria-pressed",x===b?"true":"false"));
+  if(!S.klines[S.interval]){ try{ await loadKlines(S.interval); }catch(e){} }
+  drawMainChart(); renderTech();
+}));
+let resizeT; window.addEventListener("resize",()=>{ clearTimeout(resizeT);
+  resizeT=setTimeout(()=>{ drawSpark(); drawMainChart(); },200); });
+
+/* ---------- USD basket (Frankfurter / ECB reference rates) ---------- */
+async function loadUSD(){
+  try{
+    const end=new Date(), start=new Date(Date.now()-12*864e5);
+    const iso=d=>d.toISOString().slice(0,10);
+    const url="https://api.frankfurter.dev/v1/"+iso(start)+".."+iso(end)+"?base=USD&symbols=EUR,GBP,JPY,CHF,CAD,AUD";
+    const d=await fetchJSON(url,20000);
+    const dates=Object.keys(d.rates||{}).sort();
+    if(dates.length<2) throw new Error("not enough rate history");
+    // Basket index: geometric mean of USD value vs the six currencies.
+    const idx=dt=>{ const r=d.rates[dt]; const vals=["EUR","GBP","JPY","CHF","CAD","AUD"].map(c=>r[c]).filter(Boolean);
+      return Math.exp(vals.reduce((a,v)=>a+Math.log(v),0)/vals.length); };
+    const last=dates[dates.length-1], prev=dates[dates.length-2];
+    const weekAgo=dates[Math.max(0,dates.length-6)];
+    S.usd={date:last, rates:d.rates[last],
+      chg1d:(idx(last)/idx(prev)-1)*100,
+      chg5d:(idx(last)/idx(weekAgo)-1)*100, at:Date.now()};
+    cacheSave();
+  }catch(e){ if(!S.usd) S.usd={error:e.message}; }
+  renderUsdYields(); computeBias();
+}
+
+/* ---------- Treasury yields (FRED daily CSV) ---------- */
+async function loadYields(){
+  const series={DGS10:"US 10Y yield",DGS2:"US 2Y yield",DFII10:"US 10Y real yield"};
+  const out={};
+  for(const id of Object.keys(series)){
+    try{
+      const url="https://fred.stlouisfed.org/graph/fredgraph.csv?id="+id;
+      const csv=await fetchTextSmart(url,t=>t.includes("observation_date")&&t.includes(id));
+      const rows=csv.trim().split(/\r?\n/).slice(1)
+        .map(l=>l.split(",")).filter(r=>r[1]&&r[1]!=="."&&isFinite(parseFloat(r[1])));
+      if(rows.length<2) throw new Error("no data");
+      const last=rows[rows.length-1], prev=rows[rows.length-2];
+      const week=rows[Math.max(0,rows.length-6)];
+      out[id]={label:series[id],value:parseFloat(last[1]),date:last[0],
+        chg:parseFloat(last[1])-parseFloat(prev[1]),
+        chg5:parseFloat(last[1])-parseFloat(week[1])};
+    }catch(e){ out[id]={label:series[id],error:e.message}; }
+  }
+  if(Object.values(out).some(v=>v.value!=null)){ S.yields={data:out,at:Date.now()}; cacheSave(); }
+  else if(!S.yields) S.yields={data:out,at:0,error:"unavailable"};
+  renderUsdYields(); computeBias();
+}
+function renderUsdYields(){
+  const row=(k,v,note)=>'<div class="kv"><span class="k">'+k+'</span><span class="v">'+v+(note?' <span class="tiny" style="font-weight:500">'+note+'</span>':"")+'</span></div>';
+  let html="";
+  if(S.usd&&S.usd.chg1d!=null){
+    const c=S.usd.chg1d;
+    html+=row("USD basket (ECB proxy)",fmtPct(c)+" today",
+      c>0.15?"dollar firmer — headwind for gold":c<-0.15?"dollar softer — tailwind for gold":"broadly flat");
+    html+=row("USD basket, ~1 week",fmtPct(S.usd.chg5d),"ECB ref. "+esc(S.usd.date));
+    const r=S.usd.rates;
+    html+=row("EUR/USD",r.EUR?fmtNum(1/r.EUR,4):"—","GBP/USD "+(r.GBP?fmtNum(1/r.GBP,4):"—")+" · USD/JPY "+(r.JPY?fmtNum(r.JPY,2):"—"));
+  } else html+='<p class="muted small">USD basket data unavailable right now.</p>';
+  if(S.yields&&S.yields.data){
+    for(const id of ["DGS10","DGS2","DFII10"]){
+      const y=S.yields.data[id];
+      if(y&&y.value!=null){
+        const dir=y.chg>0.01?"rising — headwind for gold":y.chg<-0.01?"falling — tailwind for gold":"flat";
+        html+=row(y.label,y.value.toFixed(2)+"%",(y.chg>=0?"+":"")+y.chg.toFixed(2)+" pts · "+dir+" · "+esc(y.date));
+      } else html+=row(y?y.label:id,"unavailable","");
+    }
+  } else html+='<p class="muted small">Treasury yield data unavailable right now.</p>';
+  html+='<p class="tiny" style="margin-top:10px">USD basket = ECB daily reference rates (proxy, not official DXY). Yields = FRED daily series, ~1 business day lag. Rising yields/dollar usually pressure gold; falling yields/dollar usually support it.</p>';
+  $("#usdYieldsBody").innerHTML=html;
+}
+
+/* ---------- News (GDELT) with transparent keyword interpretation ---------- */
+const NEWS_CATS=[
+ {id:"gold",label:"Gold",q:'("gold price" OR "gold prices" OR XAUUSD OR "gold futures" OR bullion) sourcelang:english'},
+ {id:"fed",label:"Fed & Rates",q:'("Federal Reserve" OR FOMC OR "Jerome Powell") (rate OR rates OR inflation OR cut OR hike) sourcelang:english'},
+ {id:"usd",label:"USD & Economy",q:'("US dollar" OR "dollar index" OR "consumer price index" OR CPI OR "nonfarm payrolls" OR "Treasury yields" OR PCE) sourcelang:english'},
+ {id:"geo",label:"Geopolitics & Oil",q:'(Iran OR Russia OR Ukraine OR "Middle East" OR OPEC OR "oil prices") (war OR conflict OR attack OR sanctions OR strike OR oil) sourcelang:english'}
+];
+const RELEVANT=/gold|bullion|xau|federal reserve|fomc|powell|interest rate|inflation|cpi|pce|payroll|employment|gdp|treasury|yield|dollar|central bank|iran|russia|ukraine|middle east|opec|oil|war|conflict|sanction|tariff|recession|jobs report|unemployment/i;
+const BULLISH_WORDS=[["safe haven",2],["safe-haven",2],["record high",2],["rate cut",2],["rate cuts",2],["dovish",2],["dollar falls",2],["dollar weakens",2],["dollar slips",2],["yields fall",2],["yields drop",2],["inflation rises",1],["inflation jumps",1],["central bank buying",2],["gold rallies",2],["gold surges",2],["gold jumps",2],["gold climbs",1],["gold gains",1],["war",1],["attack",1],["escalation",1],["sanctions",1],["uncertainty",1],["recession fears",1],["weak jobs",1],["unemployment rises",1]];
+const BEARISH_WORDS=[["rate hike",2],["rate hikes",2],["hawkish",2],["dollar rises",2],["dollar strengthens",2],["dollar surges",2],["yields rise",2],["yields jump",2],["yields climb",2],["gold falls",2],["gold drops",2],["gold slides",2],["gold tumbles",2],["profit taking",1],["profit-taking",1],["strong jobs",1],["inflation cools",1],["inflation falls",1],["ceasefire",1],["peace deal",1],["risk appetite",1],["stocks rally",1]];
+function scoreHeadline(title){
+  const t=" "+title.toLowerCase()+" "; let s=0; const hits=[];
+  for(const [w,v] of BULLISH_WORDS) if(t.includes(w)){s+=v;hits.push(w);}
+  for(const [w,v] of BEARISH_WORDS) if(t.includes(w)){s-=v;hits.push(w);}
+  return {score:s,hits};
+}
+const WHY_TEMPLATES={
+  gold:"Directly about the gold market — price moves, demand or positioning can carry into XAUUSD trading.",
+  fed:"Federal Reserve policy and rate expectations are a primary driver of gold through the dollar and real yields.",
+  usd:"US dollar, inflation, jobs and yield data change rate expectations, which strongly influence gold.",
+  geo:"Geopolitical risk and oil shocks can lift safe-haven demand for gold, especially when escalation is involved."
+};
+function impactOf(score){
+  if(score>=2) return {label:"Potentially bullish for gold",cls:"up"};
+  if(score<=-2) return {label:"Potentially bearish for gold",cls:"down"};
+  if(score===1) return {label:"Slightly bullish tilt",cls:"up"};
+  if(score===-1) return {label:"Slightly bearish tilt",cls:"down"};
+  return {label:"Neutral / unclear impact",cls:"grey"};
+}
+function horizonOf(cat,score){
+  if(cat==="geo"&&Math.abs(score)>=2) return "Short-term spike risk; longer if escalation continues";
+  if(cat==="fed") return "Can influence gold for days to weeks via rate expectations";
+  if(cat==="usd") return "Mostly short-term around the data release";
+  return "Short-term market reaction";
+}
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+async function loadNews(force){
+  if(!force && S.news.length && Date.now()-S.newsAt<15*60*1000){ renderNews(); return; }
+  const collected=[]; let errors=0;
+  for(const cat of NEWS_CATS){
+    try{
+      const url="https://api.gdeltproject.org/api/v2/doc/doc?query="+encodeURIComponent(cat.q)+
+        "&mode=ArtList&maxrecords=40&format=json&timespan=4d&sort=datedesc";
+      const d=await fetchJSON(url,30000);
+      for(const a of (d.articles||[])){
+        if(!a.title||!a.url||!RELEVANT.test(a.title)) continue;
+        const m=/^(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})(\d{2})Z$/.exec(a.seendate||"");
+        const ts=m?Date.UTC(+m[1],+m[2]-1,+m[3],+m[4],+m[5],+m[6]):Date.now();
+        const sc=scoreHeadline(a.title);
+        collected.push({title:a.title.trim(),url:a.url,domain:a.domain||"",ts,
+          cat:cat.id,catLabel:cat.label,score:sc.score,hits:sc.hits,
+          country:a.sourcecountry||""});
+      }
+    }catch(e){ errors++; }
+    await sleep(5600); // respect GDELT free rate limit (~1 request / 5s)
+  }
+  if(collected.length){
+    const seen=new Set(), dedup=[];
+    collected.sort((a,b)=>b.ts-a.ts);
+    for(const n of collected){
+      const key=n.title.toLowerCase().replace(/[^a-z0-9]+/g," ").trim().slice(0,90);
+      if(seen.has(key)) continue; seen.add(key); dedup.push(n);
+    }
+    S.news=dedup.slice(0,80); S.newsAt=Date.now(); S.newsErr=null; cacheSave();
+  }else{
+    S.newsErr="The free GDELT news source is rate-limiting or unreachable right now.";
+  }
+  renderNews(); computeBias();
+}
+function newsItemHTML(n){
+  const imp=impactOf(n.score);
+  return '<article class="news-item"><h3><a href="'+esc(n.url)+'" target="_blank" rel="noopener">'+esc(n.title)+'</a></h3>'+
+    '<div class="news-meta"><span class="badge grey">'+esc(n.catLabel)+'</span>'+
+    '<span class="badge '+imp.cls+'">'+imp.label+'</span>'+
+    '<span>'+esc(n.domain||"unknown source")+'</span><span>'+fmtDT(n.ts)+' ('+timeAgo(n.ts)+')</span></div>'+
+    '<p class="news-why"><b>Why it may matter:</b> '+WHY_TEMPLATES[n.cat]+
+    (n.hits.length?' Keyword signals detected: '+esc(n.hits.slice(0,4).join(", "))+".":" No strong directional keywords detected.")+
+    ' <span class="tiny">Horizon: '+horizonOf(n.cat,n.score)+'.</span></p></article>';
+}
+function renderNews(){
+  const upd=S.newsAt?"Updated "+timeAgo(S.newsAt):"";
+  $("#newsUpdated").textContent=upd; $("#newsPageUpdated").textContent=upd;
+  const top=[...S.news].sort((a,b)=>(Math.abs(b.score)-Math.abs(a.score))||(b.ts-a.ts)).slice(0,5);
+  $("#topNews").innerHTML=top.length?top.map(newsItemHTML).join(""):'<p class="muted">No headlines available yet.</p>';
+  const list=S.newsFilter==="all"?S.news:S.news.filter(n=>n.cat===S.newsFilter);
+  $("#newsList").innerHTML=list.length?list.slice(0,40).map(newsItemHTML).join("")
+    :'<p class="muted">No headlines in this category right now.</p>';
+  $("#newsError").innerHTML=S.newsErr
+    ?'<div class="error-box" style="margin-top:14px">'+esc(S.newsErr)+(S.news.length?" Showing cached headlines from "+timeAgo(S.newsAt)+".":"")+' Wait a minute, then tap Refresh.</div>':"";
+  renderHistory();
+}
+$$("[data-newsfilter]").forEach(b=>b.addEventListener("click",()=>{
+  S.newsFilter=b.dataset.newsfilter;
+  $$("[data-newsfilter]").forEach(x=>x.setAttribute("aria-pressed",x===b?"true":"false"));
+  renderNews();
+}));
+function renderHistory(){
+  const cutoff=Date.now()-24*3600*1000;
+  const older=S.news.filter(n=>n.ts<cutoff&&Math.abs(n.score)>=2)
+    .sort((a,b)=>Math.abs(b.score)-Math.abs(a.score)||b.ts-a.ts).slice(0,5);
+  const el=$("#historyBody"); if(!el) return;
+  el.innerHTML=older.length
+    ? '<p class="small muted" style="margin-bottom:6px">Important headlines from previous days that may still be influencing safe-haven demand, the dollar or rate expectations:</p>'+older.map(newsItemHTML).join("")
+    : '<p class="muted">No strongly directional older headlines in the current news window. As more history loads, still-relevant events will appear here.</p>';
+}
+
+/* ---------- Economic calendar (Forex Factory feed) ---------- */
+const CAL_RELEVANCE=[
+ [/fomc|federal funds|fed chair|powell|federal reserve/i,"Fed policy directly moves the dollar, yields and gold. Highest importance."],
+ [/cpi|consumer price|inflation/i,"Inflation data shapes rate expectations — a core gold driver."],
+ [/pce|personal spending|personal income/i,"PCE is the Fed's preferred inflation gauge; surprises move rate expectations and gold."],
+ [/non-farm|nonfarm|employment change|unemployment|jobless|payroll/i,"Jobs data influences Fed policy expectations and the dollar."],
+ [/gdp/i,"Growth data affects rate expectations and risk sentiment."],
+ [/ism|pmi|manufacturing|services/i,"Activity surveys signal growth momentum and can shift the dollar."],
+ [/retail sales/i,"Consumer strength feeds into growth and rate expectations."],
+ [/treasury|bond auction|10-y|30-y/i,"Bond supply/demand can move yields, which pressure or support gold."],
+ [/bank holiday|holiday/i,"Holiday = thinner liquidity; moves can be sharper and spreads wider."],
+ [/speech|speaks|testimony/i,"Central-bank comments can shift rate expectations quickly."]
+];
+function calRelevance(title){
+  for(const [re,txt] of CAL_RELEVANCE) if(re.test(title)) return txt;
+  return "US data can move the dollar and yields, indirectly affecting gold.";
+}
+async function loadCalendar(){
+  const files=["ff_calendar_thisweek.json","ff_calendar_nextweek.json"];
+  let all=[], ok=0;
+  for(const f of files){
+    try{
+      const txt=await fetchTextSmart("https://nfs.faireconomy.media/"+f,
+        t=>{ try{ return Array.isArray(JSON.parse(t)); }catch(e){ return false; } });
+      all=all.concat(JSON.parse(txt)); ok++;
+    }catch(e){ /* next-week file may not exist yet */ }
+  }
+  if(ok&&all.length){
+    const seen=new Set();
+    S.calendar=all.map(e=>({title:e.title,country:e.country,ts:Date.parse(e.date),
+        impact:e.impact||"Low",forecast:e.forecast||"",previous:e.previous||"",actual:e.actual||""}))
+      .filter(e=>isFinite(e.ts))
+      .filter(e=>{ const k=e.title+e.ts; if(seen.has(k))return false; seen.add(k); return true; })
+      .filter(e=>e.country==="USD"||e.impact==="Holiday")
+      .sort((a,b)=>a.ts-b.ts);
+    S.calAt=Date.now(); S.calErr=null; cacheSave();
+  }else if(!S.calendar.length){
+    S.calErr="The calendar feed could not be loaded in this browser (it does not send CORS headers).";
+  }
+  renderCalendar(); computeBias();
+}
+function calItemHTML(e){
+  const now=Date.now(), past=e.ts<now;
+  const diff=e.ts-now;
+  const cd=past?"":diff<3600e3?"in "+Math.max(1,Math.round(diff/60e3))+" min"
+    :diff<86400e3?"in "+(diff/3600e3).toFixed(1)+" hours":"in "+Math.round(diff/86400e3)+" days";
+  const d=new Date(e.ts);
+  const vals=[e.actual?"Actual <b>"+esc(e.actual)+"</b>":"",
+              e.forecast?"Forecast <b>"+esc(e.forecast)+"</b>":"",
+              e.previous?"Previous <b>"+esc(e.previous)+"</b>":""].filter(Boolean).join(" · ");
+  return '<div class="cal-item'+(past?" past":"")+'">'+
+    '<div class="cal-time">'+d.toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"})+
+    '<span class="d">'+d.toLocaleDateString([],{weekday:"short",day:"numeric",month:"short"})+'</span></div>'+
+    '<div><b>'+esc(e.title)+'</b> <span class="tiny">'+esc(e.country)+'</span>'+
+    (cd?' <span class="countdown">'+cd+'</span>':"")+
+    (vals?'<div class="cal-vals">'+vals+'</div>':"")+
+    '<div class="tiny" style="margin-top:3px">'+calRelevance(e.title)+'</div></div>'+
+    '<span class="imp '+esc(e.impact)+'">'+esc(e.impact)+'</span></div>';
+}
+function upcomingEvents(hours=72){
+  const now=Date.now();
+  return S.calendar.filter(e=>e.ts>=now-30*60e3&&e.ts<=now+hours*3600e3&&e.impact!=="Low");
+}
+function renderCalendar(){
+  $("#calUpdated").textContent=S.calAt?"Updated "+timeAgo(S.calAt):"";
+  const now=Date.now();
+  const show=S.calendar.filter(e=>e.ts>=now-12*3600e3).slice(0,40);
+  $("#calendarList").innerHTML=show.length?show.map(calItemHTML).join("")
+    :'<p class="muted">No calendar events available right now.</p>';
+  $("#calendarError").innerHTML=S.calErr
+    ?'<div class="error-box" style="margin-top:14px">'+esc(S.calErr)+' Open the official calendar directly: <a href="https://www.forexfactory.com/calendar" target="_blank" rel="noopener">forexfactory.com/calendar</a>. The Android APK version loads this feed directly.</div>':"";
+  const next=upcomingEvents(96).slice(0,4);
+  $("#nextEvents").innerHTML=next.length?next.map(calItemHTML).join("")
+    :(S.calErr?'<p class="muted small">Calendar feed unavailable in this browser — <a href="https://www.forexfactory.com/calendar" target="_blank" rel="noopener">open Forex Factory calendar</a>.</p>'
+              :'<p class="muted small">No medium/high-impact USD events in the next few days.</p>');
+}
+
+/* ---------- Market status & sessions (indicative, UTC) ---------- */
+const HOLIDAYS=[ // [month,day,label,fullClose]
+  [1,1,"New Year's Day",true],[12,25,"Christmas Day",true],
+  [12,24,"Christmas Eve (early close likely)",false],
+  [12,26,"Boxing Day (UK holiday)",false],
+  [12,31,"New Year's Eve (early close likely)",false],
+  [7,4,"US Independence Day",false]
+];
+function marketStatus(now=new Date()){
+  const utcH=now.getUTCHours()+now.getUTCMinutes()/60, day=now.getUTCDay();
+  const holiday=HOLIDAYS.find(([m,d])=>now.getUTCMonth()+1===m&&now.getUTCDate()===d);
+  let open=true, reason="";
+  if(holiday&&holiday[3]){ open=false; reason=holiday[2]+" — spot gold market closed."; }
+  else if(day===6){ open=false; reason="Weekend — spot gold market closed (reopens Sunday evening UTC)."; }
+  else if(day===0&&utcH<23){ open=false; reason="Weekend — spot gold reopens around 23:00 UTC tonight."; }
+  else if(day===5&&utcH>=22){ open=false; reason="Weekend — spot gold market closed until Sunday evening UTC."; }
+  const sessions=[
+    {name:"Asian (Tokyo)",from:0,to:9},
+    {name:"London",from:8,to:17},
+    {name:"New York",from:13,to:22}
+  ].map(s=>({...s,active:open&&utcH>=s.from&&utcH<s.to}));
+  const active=sessions.filter(s=>s.active).map(s=>s.name);
+  const dec26toJan2=(now.getUTCMonth()===11&&now.getUTCDate()>=24)||(now.getUTCMonth()===0&&now.getUTCDate()<=2);
+  let liquidity="Normal";
+  if(!open) liquidity="Closed";
+  else if(holiday||dec26toJan2) liquidity="Low — holiday period";
+  else if(active.length===1&&active[0].startsWith("Asian")) liquidity="Lower — Asian session only";
+  else if(active.length>=2) liquidity="High — session overlap";
+  return {open,reason,holiday:holiday?holiday[2]:null,sessions,active,liquidity,utcH};
+}
+function renderMarketStatus(){
+  const st=marketStatus(), now=new Date();
+  $("#localClock").textContent="Your time "+now.toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"})+
+    " · UTC "+now.toISOString().slice(11,16);
+  const dot=$("#marketDot"), txt=$("#marketChipText");
+  if(!st.open){ dot.className="dot closed"; txt.textContent="Market closed"; }
+  else if(st.liquidity.startsWith("Low")){ dot.className="dot warn"; txt.textContent="Open · low liquidity"; }
+  else{ dot.className="dot open"; txt.textContent="Market open"; }
+  let html="";
+  if(st.open){
+    html+='<p><span class="badge up">OPEN</span> <b>'+(st.active.length?esc(st.active.join(" + "))+" session":"Between main sessions")+'</b></p>';
+    html+='<p class="small muted" style="margin-top:8px">Liquidity: <b style="color:var(--text)">'+esc(st.liquidity)+'</b>'+
+      (st.holiday?" · "+esc(st.holiday):"")+'</p>';
+    if(st.liquidity.startsWith("Low"))
+      html+='<p class="small" style="margin-top:8px">Holiday-thinned trading: fewer participants means wider spreads, slower moves — and sudden spikes on small orders. Extra caution with position size.</p>';
+    else if(st.active.length>=2)
+      html+='<p class="small muted" style="margin-top:8px">Session overlap is usually the most liquid, most active part of the gold day.</p>';
+  }else{
+    html+='<p><span class="badge down">CLOSED</span> <b>'+esc(st.reason)+'</b></p>';
+    html+='<p class="small muted" style="margin-top:8px">Prices shown are the last available reference. News and calendar still update so you can prepare for the reopen. Weekend/holiday gaps are possible when trading resumes.</p>';
+  }
+  $("#marketStatusBody").innerHTML=html;
+  $("#sessionList").innerHTML=st.sessions.map(s=>
+    '<div class="session-row"><span class="sess"><span class="dot '+(s.active?"open":"")+'"></span>'+esc(s.name)+'</span>'+
+    '<span class="muted small">'+String(s.from).padStart(2,"0")+":00–"+String(s.to).padStart(2,"0")+":00 UTC"+(s.active?" · <b style='color:var(--up)'>active</b>":"")+'</span></div>').join("");
+  return st;
+}
+
+/* ---------- Transparent rule-based bias engine ---------- */
+function computeBias(){
+  const factors=[]; // {name, score -2..2, weight, text}
+  const t=S.tech;
+  if(t){
+    let s=0; if(t.last>t.ma20)s+=0.7; else s-=0.7;
+    if(t.ma20>t.ma50)s+=0.7; else s-=0.7;
+    if(t.last>t.ma50)s+=0.6; else s-=0.6;
+    factors.push({name:"Trend (1h, PAXG proxy)",score:s,weight:1.4,
+      text:"Price "+fmt$(t.last)+" vs MA20 "+fmt$(t.ma20)+" and MA50 "+fmt$(t.ma50)+" — "+t.trend.toLowerCase()+"."});
+    if(t.rsi!=null){
+      const rs=t.rsi>=70?-0.8:t.rsi>=58?1:t.rsi>=52?0.5:t.rsi<=30?0.8:t.rsi<=42?-1:t.rsi<=48?-0.5:0;
+      factors.push({name:"Momentum RSI(14)",score:rs,weight:0.8,
+        text:"RSI is "+t.rsi.toFixed(1)+(t.rsi>=70?" (overbought — pullback risk)":t.rsi<=30?" (oversold — bounce risk)":t.rsi>=55?" (bullish momentum)":t.rsi<=45?" (bearish momentum)":" (neutral)")+"."});
+    }
+    if(t.takerBuyPct!=null){
+      const p=t.takerBuyPct;
+      factors.push({name:"Buying pressure (PAXG proxy)",score:clamp((p-50)/12,-1.2,1.2),weight:0.6,
+        text:"Aggressive buyers took "+p.toFixed(1)+"% of recent PAXG traded value ("+(p>=55?"buyers in control":p<=45?"sellers in control":"balanced")+")."});
+    }
+  }
+  if(S.ticker){
+    const c=parseFloat(S.ticker.priceChangePercent);
+    if(isFinite(c)) factors.push({name:"24h price direction (proxy)",score:clamp(c/0.9,-1.6,1.6),weight:1.0,
+      text:"Gold proxy is "+fmtPct(c)+" over 24h ("+fmt$(parseFloat(S.ticker.lowPrice))+"–"+fmt$(parseFloat(S.ticker.highPrice))+" range)."});
+  }
+  if(S.usd&&S.usd.chg1d!=null){
+    const c=S.usd.chg1d;
+    factors.push({name:"US dollar (ECB basket proxy)",score:clamp(-c/0.35,-1.6,1.6),weight:1.1,
+      text:"USD basket "+fmtPct(c)+" on the day — "+(c>0.15?"a firmer dollar usually pressures gold":c<-0.15?"a softer dollar usually supports gold":"dollar broadly flat")+"."});
+  }
+  const y10=S.yields?.data?.DGS10, yr=S.yields?.data?.DFII10;
+  if(y10&&y10.value!=null){
+    factors.push({name:"US 10Y yield (FRED)",score:clamp(-y10.chg/0.06,-1.4,1.4),weight:1.0,
+      text:"10Y yield "+y10.value.toFixed(2)+"% ("+(y10.chg>=0?"+":"")+y10.chg.toFixed(2)+" pts) — "+(y10.chg>0.01?"rising yields usually pressure gold":y10.chg<-0.01?"falling yields usually support gold":"yields flat")+"."});
+  }
+  if(yr&&yr.value!=null){
+    factors.push({name:"US 10Y real yield (FRED)",score:clamp(-yr.chg/0.05,-1.2,1.2),weight:0.8,
+      text:"Real yield "+yr.value.toFixed(2)+"% — gold competes with inflation-adjusted bond returns; "+(yr.chg>0.01?"rising real yields are a headwind":yr.chg<-0.01?"falling real yields are a tailwind":"little change")+"."});
+  }
+  if(S.news.length){
+    const recent=S.news.filter(n=>Date.now()-n.ts<48*3600e3);
+    const agg=recent.reduce((a,n)=>a+n.score,0);
+    const dir=recent.filter(n=>n.score!==0).length;
+    factors.push({name:"News flow (keyword scoring)",score:clamp(agg/6,-1.5,1.5),weight:0.9,
+      text:recent.length+" headlines in 48h, "+dir+" with directional keywords; aggregate score "+(agg>=0?"+":"")+agg+" ("+(agg>=3?"headline flow leans gold-positive":agg<=-3?"headline flow leans gold-negative":"headline flow mixed")+")"});
+  }
+  const st=marketStatus();
+  const nextHigh=upcomingEvents(24).find(e=>e.impact==="High");
+  let completeness=factors.length/7;
+  let score=0,wsum=0,agree=0;
+  for(const f of factors){ score+=f.score*f.weight; wsum+=f.weight; }
+  score=wsum?score/wsum:0;
+  for(const f of factors) if(Math.sign(f.score)===Math.sign(score)&&f.score!==0) agree+=f.weight;
+  const agreement=wsum?agree/wsum:0;
+  let confidence=Math.round(clamp(28+Math.abs(score)*26+agreement*22,25,85)*clamp(completeness,0.45,1));
+  if(nextHigh) confidence=Math.max(20,confidence-8); // event risk lowers certainty
+  if(!st.open) confidence=Math.max(20,confidence-5);
+  const bias=score>=0.35?"Bullish Bias":score<=-0.35?"Bearish Bias":"Neutral / Mixed";
+  S.bias={bias,score,confidence,factors,nextHigh,marketOpen:st.open};
+  renderBias(); renderContext();
+}
+function renderBias(){
+  const b=S.bias; if(!b) return;
+  const cls=b.bias.startsWith("Bullish")?"up":b.bias.startsWith("Bearish")?"down":"flat";
+  $("#biasLabel").innerHTML='<span class="'+cls+'">'+b.bias+'</span>';
+  $("#biasScoreBadge").textContent="score "+(b.score>=0?"+":"")+b.score.toFixed(2)+" / ±2";
+  $("#biasPin").style.left=clamp(50+b.score/2*48,3,97)+"%";
+  $("#confLabel").textContent=b.confidence+"%";
+  $("#confFill").style.width=b.confidence+"%";
+  const sorted=[...b.factors].sort((a,c)=>Math.abs(c.score*c.weight)-Math.abs(a.score*a.weight));
+  $("#biasWhy").innerHTML=sorted.length?sorted.map(f=>{
+    const ic=f.score>0.15?"up":f.score<-0.15?"down":"flat";
+    const sym=f.score>0.15?"▲":f.score<-0.15?"▼":"◆";
+    return '<li><span class="ic '+ic+'">'+sym+'</span><span><b>'+esc(f.name)+':</b> '+esc(f.text)+'</span></li>';
+  }).join(""):'<li class="muted">Waiting for market data…</li>';
+}
+
+/* ---------- Context: analyst, why moving, drivers, watch, risks, summary ---------- */
+function renderContext(){
+  const b=S.bias, st=marketStatus(), t=S.tech;
+  const priceTxt=S.spot!=null?fmt$(S.spot):"an unavailable price";
+  const chg=S.ticker?parseFloat(S.ticker.priceChangePercent):null;
+  const topNews=[...S.news].sort((a,c)=>Math.abs(c.score)-Math.abs(a.score)||c.ts-a.ts).slice(0,2);
+  const next=upcomingEvents(48).slice(0,3);
+  // Analyst synthesis
+  let a="";
+  a+="<p>Gold is trading at <b>"+priceTxt+"</b>"+(chg!=null?" ("+fmtPct(chg)+" over 24h on the PAXG proxy)":"")+
+     ". The measured factors currently produce a <b>"+(b?b.bias.toLowerCase():"neutral")+"</b> with "+
+     (b?b.confidence+"%":"—")+" confidence. ";
+  a+=st.open?("The market is open in the "+(st.active.join(" + ")||"quiet")+" session with "+st.liquidity.toLowerCase()+" liquidity. ")
+            :("The spot market is currently closed ("+esc(st.reason)+") so this reading is preparation for the reopen, not a live signal. ");
+  if(b&&b.factors.length){
+    const sorted=[...b.factors].sort((x,y)=>Math.abs(y.score*y.weight)-Math.abs(x.score*x.weight));
+    a+="The strongest drivers right now: "+sorted.slice(0,3).map(f=>"<b>"+esc(f.name)+"</b> — "+esc(f.text)).join(" ");
+  }
+  a+="</p>";
+  if(topNews.length) a+="<p style='margin-top:10px'>Headline flow is being shaped by: "+topNews.map(n=>"<i>“"+esc(n.title)+"”</i> ("+esc(n.domain)+", "+timeAgo(n.ts)+")").join(" and ")+".</p>";
+  if(next.length) a+="<p style='margin-top:10px'>Next catalysts: "+next.map(e=>"<b>"+esc(e.title)+"</b> "+fmtDT(e.ts)).join("; ")+". High-impact releases can override the current bias within minutes.</p>";
+  a+="<p style='margin-top:10px' class='muted'>Bottom line: treat this as a structured summary of measurable conditions — trend, dollar, yields, news flow and event risk — not a prediction. Your own analysis and risk rules remain in charge.</p>";
+  $("#analystBody").innerHTML=a;
+  // Why moving
+  let w="";
+  if(chg!=null&&Math.abs(chg)>=0.4){
+    w+="<p>Gold has moved <b>"+fmtPct(chg)+"</b> in 24h (proxy). The most consistent explanations from current data:</p><ul class='clean' style='margin-top:10px'>";
+    if(b) for(const f of [...b.factors].sort((x,y)=>Math.abs(y.score)-Math.abs(x.score)).slice(0,4))
+      if(Math.sign(f.score)===Math.sign(chg)) w+="<li><span class='bullet'>•</span><span><b>"+esc(f.name)+":</b> "+esc(f.text)+"</span></li>";
+    w+="</ul>";
+  }else if(chg!=null){
+    w="<p>Gold is broadly <b>range-bound</b> ("+fmtPct(chg)+" in 24h, proxy). That usually means the main drivers — dollar, yields and risk sentiment — are offsetting each other, or traders are waiting for the next catalyst"+(next.length?" (<b>"+esc(next[0].title)+"</b>, "+fmtDT(next[0].ts)+")":"")+". "+(st.liquidity.startsWith("Low")?"Holiday-thinned liquidity is also keeping moves muted — with spike risk.":"")+"</p>";
+  }else w="<p class='muted'>Price-change data unavailable right now, so the app will not guess why gold is moving.</p>";
+  $("#whyMovingBody").innerHTML=w;
+  // Drivers grid
+  const row=(k,v)=>'<div class="kv"><span class="k">'+k+'</span><span class="v" style="font-weight:600">'+v+'</span></div>';
+  let d="";
+  d+=row("USD strength",S.usd&&S.usd.chg1d!=null?fmtPct(S.usd.chg1d)+" today (ECB basket proxy)":"unavailable");
+  const y10=S.yields?.data?.DGS10;
+  d+=row("US 10Y yield",y10&&y10.value!=null?y10.value.toFixed(2)+"% ("+(y10.chg>=0?"+":"")+y10.chg.toFixed(2)+" pts)":"unavailable");
+  const fedNews=S.news.filter(n=>n.cat==="fed").slice(0,1)[0];
+  d+=row("Rate expectations",fedNews?"Latest Fed headline: “"+esc(fedNews.title.slice(0,90))+"…”":"no recent Fed headline loaded");
+  const infNews=S.news.filter(n=>/inflation|cpi|pce/i.test(n.title)).slice(0,1)[0];
+  d+=row("Inflation news",infNews?"“"+esc(infNews.title.slice(0,90))+"…”":"no recent inflation headline loaded");
+  const geo=S.news.filter(n=>n.cat==="geo");
+  const geoScore=geo.reduce((x,n)=>x+n.score,0);
+  d+=row("Geopolitical risk",geo.length?geo.length+" recent headlines, aggregate keyword score "+(geoScore>=0?"+":"")+geoScore:"no headlines loaded");
+  d+=row("Risk sentiment (proxy)",t&&t.takerBuyPct!=null?"PAXG taker-buy share "+t.takerBuyPct.toFixed(1)+"%":"unavailable");
+  d+=row("Volatility (ATR 1h)",t&&t.atr!=null?fmt$(t.atr)+" typical candle range":"unavailable");
+  d+=row("Central-bank activity","Tracked via news flow above; official reserve data is monthly, not live.");
+  $("#driversBody").innerHTML=d;
+  // Watch list
+  const watch=[];
+  for(const e of upcomingEvents(36).slice(0,4))
+    watch.push("<b>"+esc(e.title)+"</b> — "+fmtDT(e.ts)+" ("+esc(e.impact)+" impact). "+calRelevance(e.title));
+  if(t) watch.push("Key levels (1h proxy): support <b>"+fmt$(t.support)+"</b>, resistance <b>"+fmt$(t.resistance)+"</b>, MA50 <b>"+fmt$(t.ma50)+"</b>.");
+  if(st.open&&st.active.length<2) watch.push("London/New York overlap (13:00–17:00 UTC) is usually when gold moves most.");
+  if(!watch.length) watch.push("No major scheduled catalysts loaded — watch the dollar and yields for direction.");
+  $("#watchList").innerHTML=watch.map(x=>"<li><span class='bullet'>▸</span><span>"+x+"</span></li>").join("");
+  // Risks
+  const risks=[];
+  if(b&&b.nextHigh) risks.push("<b>"+esc(b.nextHigh.title)+"</b> within 24h ("+fmtDT(b.nextHigh.ts)+") can cause fast, two-way moves. Consider your news rules before trading through it.");
+  if(st.liquidity.startsWith("Low")) risks.push("<b>Low holiday liquidity:</b> wider spreads and sudden spikes are more likely; a normal-sized order can move price further than usual.");
+  if(!st.open) risks.push("<b>Market closed:</b> weekend/holiday news can gap price at the reopen, beyond stop levels.");
+  if(t&&t.rsi!=null&&t.rsi>=70) risks.push("<b>RSI "+t.rsi.toFixed(0)+" (overbought):</b> momentum is stretched; pullbacks can be sharp.");
+  if(t&&t.rsi!=null&&t.rsi<=30) risks.push("<b>RSI "+t.rsi.toFixed(0)+" (oversold):</b> downside momentum is stretched; short-covering bounces can be sharp.");
+  if(t&&t.atr!=null&&S.spot) risks.push("<b>Volatility:</b> ATR is "+fmt$(t.atr)+" per 1h candle — size positions so a normal candle cannot break your risk rule.");
+  const geoHot=S.news.find(n=>n.cat==="geo"&&n.score>=3&&Date.now()-n.ts<24*3600e3);
+  if(geoHot) risks.push("<b>Geopolitical headline risk:</b> “"+esc(geoHot.title.slice(0,110))+"” — escalation headlines can spike gold without warning.");
+  if(!risks.length) risks.push("No exceptional risks detected from current data — normal gold volatility still applies.");
+  $("#riskList").innerHTML=risks.map(x=>"<li><span class='bullet'>⚠</span><span>"+x+"</span></li>").join("");
+  // Daily summary
+  $("#dailySummary").innerHTML=
+    "<p><b>"+new Date().toLocaleDateString([],{weekday:"long",day:"numeric",month:"long",year:"numeric"})+"</b> — Spot gold "+priceTxt+
+    (chg!=null?" ("+fmtPct(chg)+" 24h, proxy)":"")+", bias <b>"+(b?b.bias:"—")+"</b> at "+(b?b.confidence+"%":"—")+" confidence. "+
+    "Market "+(st.open?"open ("+st.liquidity.toLowerCase()+" liquidity)":"closed")+". "+
+    (next.length?"Next catalyst: <b>"+esc(next[0].title)+"</b> "+fmtDT(next[0].ts)+". ":"No major catalyst loaded for the next 48h. ")+
+    (topNews.length?"Top headline: <i>“"+esc(topNews[0].title)+"”</i> ("+esc(topNews[0].domain)+").":"")+"</p>"+
+    "<p class='tiny' style='margin-top:8px'>End-of-day note: this summary refreshes with live data whenever the app is open; it is a snapshot, not a stored report.</p>";
+}
+
+/* ---------- Init, refresh, PWA ---------- */
+let refreshing=false;
+async function refreshAll(forceNews){
+  if(refreshing) return; refreshing=true;
+  $("#refreshBtn").textContent="Refreshing…";
+  renderMarketStatus();
+  await Promise.allSettled([loadSpot(),loadTicker(),refreshTechnicals(),loadUSD(),loadYields(),loadCalendar()]);
+  computeBias();
+  await loadNews(forceNews); // sequential due to GDELT rate limit
+  computeBias(); renderMarketStatus();
+  $("#refreshBtn").textContent="Refresh"; refreshing=false;
+}
+$("#refreshBtn").addEventListener("click",()=>refreshAll(true));
+document.addEventListener("visibilitychange",()=>{
+  if(!document.hidden&&Date.now()-S.spotAt>60000) loadSpot();
+});
+let deferredInstall=null;
+window.addEventListener("beforeinstallprompt",e=>{
+  e.preventDefault(); deferredInstall=e; $("#installBtn").hidden=false;
+});
+$("#installBtn").addEventListener("click",async()=>{
+  if(!deferredInstall) return;
+  deferredInstall.prompt(); await deferredInstall.userChoice;
+  deferredInstall=null; $("#installBtn").hidden=true;
+});
+if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
+  navigator.serviceWorker.register("sw.js").catch(()=>{});
+}
+cacheLoad();
+renderSpot(); renderNews(); renderCalendar(); renderUsdYields(); renderMarketStatus(); computeBias();
+refreshAll(false);
+setInterval(loadSpot,35000);                 // spot: ~30s source cadence
+setInterval(()=>{loadTicker();},60000);
+setInterval(refreshTechnicals,120000);
+setInterval(renderMarketStatus,60000);
+setInterval(()=>loadNews(false),15*60*1000); // cached news refresh
+setInterval(loadCalendar,30*60*1000);
+</script>
+</body>
+</html>
